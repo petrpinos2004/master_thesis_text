@@ -1,0 +1,385 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Sablona Bc+Mgr+RNDr (CZ) pro PriF MU                                                                       %%%
+% Autor: Petr Zemanek (zemanekp@math.muni.cz)                                                                %%%
+% Licence: tento soubor je k dispozici bez jakychkoli omezeni                                                %%%
+% Pripominky, dotazy, namety smerujte na diskusni forum: https://is.muni.cz/auth/discussion/sablona-prif/    %%%
+% Typeset in LaTeX-2e                                                                                        %%%
+% Verze: 2.2 (11. prosince 2019)                                                                             %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \documentclass[11pt,a4paper,oneside,final]{book} %% PRO JEDNOSTRANNY TISK
+% \documentclass[11pt,a4paper,twoside,final]{book} %% PRO OBOUSTRANNY TISK
+ \documentclass[12pt,a4paper,oneside,final]{book} %% PRO JEDNOSTRANNY TISK
+%\documentclass[12pt,a4paper,twoside,final]{book} %% PRO OBOUSTRANNY TISK
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\alert{text}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ZAKLADNI NASTAVENI %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%
+%% Zvolte kodovani dokumentu
+%%%%%%%%%%%%
+\usepackage[utf8]{inputenc} 
+
+% \usepackage[cp1250]{inputenc} %% NASTAVENI PRO WINDOWS
+% \usepackage[T1]{fontenc} %% puvodni evropske fonty->spatne umistene hacky nad c, d s hackem ma za sebou mezeru
+\usepackage[IL2]{fontenc} %fonty vyladene pro cestinu/slovenstinu
+\usepackage[square, numbers]{natbib}
+%%%%%%%%%%%%
+%% Nastavte si jazyk dokumentu 
+%% lze pouzit volbu babel (pro pdflatex a latex) nebo bez babelu (pro pdfcslatex a cslatex
+%%
+%% pri volbe bez babelu bude zlobit v ukazkovych souborech prikaz ``\shorthandoff{-}'' a ``\shorthandoff{-}''
+%% ty staci vymazat a je to bez problemu
+%%
+%% pri volbe ``\usepackage[english]{babel}'' nefunguji ceske uvozovky pomoci \uv{..} - staci nahradit ``..''
+%%%%%%%%%%%%
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{green!60!black},
+  showstringspaces=false,
+  breaklines=true
+}
+
+%\usepackage[czech]{babel}
+% \usepackage[slovak]{babel}
+\usepackage[english]{babel}
+% \usepackage{czech}
+% \usepackage{slovak}
+\usepackage{subcaption}
+\usepackage{braket}
+
+%%%%%%%%%%%%
+%% Muzete si zkusit zmenit font dokumentu - pak ale musite v souboru zmenit nektera nastaveni (nebot je nastaveno
+%% \overfullrule10pt je preteceni textu ihned vyznaceno cernym obdelnikem)
+%% Veskere nastaveni je testovano pro pouzitou volbu
+%%%%%%%%%%%%
+
+% \usepackage{bookman}
+% \usepackage{charter}
+% \usepackage{fourier}
+% \usepackage{mathpazo}
+% \usepackage{newcent}
+% \usepackage{palatino}
+% \usepackage{utopia}
+\usepackage{mathptmx}  %% volne dostupny font Adobe Times Roman
+\usepackage{multirow}
+%  \usepackage[mtbold,mtplusscr,mtpluscal]{mathtime} % komercni matematicky font, dostupne pouze na UMS
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BALIKY POTREBNE PRO SABLONU %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{longtable,lipsum} 
+%%% balik ``longtable`` je potrebny pro sazeni kapitoly s pouzitym znacenim, jinak neni potreba
+%%% balik ``lipsum`` je pouze pro sablonu, aby se generoval nahodny text - pro samotnou praci je mozne jej odstranit
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BALIKY POTREBNE PRO MATEMATIKU %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{amsmath,amssymb,amsthm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%% NASTAVENI POVINNYCH CASTI DLE SMERNICE DEKANA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% NASTAVTE KONKRETNI UDAJE V CESTINE A ANGLICTINE  %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[Mgr,Barevne]{sci.muni.thesis}
+%% Mozne volby:
+%% Bc - pro bakalarskou praci
+%% Mgr - pro diplomovou praci
+%% RNDr - pro rigorozni praci
+%% Barevne - pro dokument s barevnymi odkazy
+%% Tisk - pro dokument v cernobile barve
+
+\NazevUstavu{Ústav fyziky kondenzovaných látek}{Department of Condensed Matter Physics}
+
+\RokOdevzdaniPrace{2028}
+
+\AkademickyRok{2027/2028}
+
+\Autor{Petr Piňos}{Petr Piňos}
+
+\NazevPrace{Harmonicky modulovaný přenos tepla ve studeném héliovém plynu při teplotní inverzi}{Harmonicky modulovaný přenos tepla ve studeném héliovém plynu při teplotní inverzi}{Understanding extreme fluctuation events in stationary and non-stationary turbulent convection via direct numerical simulations}
+%% Pokud nazev prace obsahuje nejake matematicke formule, tak je kvuli velikosti fontu pouzit prikaz \scalebox a nazev
+%% zalamat rucne - toto plati pouze pro nazev prace na titulni list
+%% {Rozbor řešení rovnice \scalebox{1.15}{${y''=f(x)\,x^{\scalebox{0.4}2}}$} s~počátečními podmínkami
+%% \scalebox{1.15}{$y(-\infty)=0$} a~\scalebox{1.15}{$y'(\infty)=0$}}
+%%
+%% pro psani druhe polozky, tj. {Název práce} je nutne mit na pameti, ze matematicke symboly nelze do zalozek v PDF
+%% vlozit - proto slouzi prikaz \texorpdfstring{toto se vysazi}{toto se vlozi do zalozek v PDF} 
+%% nektere symboly vlozit lze, viz kapitolu 50 v dokumentaci
+%% http://mirrors.ctan.org/macros/latex/contrib/hyperref/hyperref.pdf
+%% viz take http://orgmode.org/worg/org-symbols.html
+%%
+
+\VedouciPraceSTituly{RNDr. Věra Musilová, CSc.} %% Neni potreba pro rigorozni prace
+
+\StudijniProgram{Fyzika}{Physics}
+
+\StudijniObor{Fyzika}{Physics}
+
+\PocetStran{x\,$+$\,81}
+
+\KlicovaSlova{přenos tepla v tekutinách; adiabatická termalizace (piston efekt); teplotní inverze; stlačitelná tekutina; hydrodynamické modelování; COMSOL Multiphysics; harmonická modulace}
+{heat transfer in fluids; adiabatic thermalization (piston effect); temperature inversion; compressible fluid; hydrodynamic modeling; COMSOL Multiphysics; harmonic modulation}
+\Abstrakty%
+{V této bakalářské práci se věnujeme interpretaci dříve provedených experimentů týkajících se přenosu tepla ve studeném héliovém plynu v gravitačním poli za podmínek teplotní inverze a časově proměnné okrajové teploty se zaměřením na harmonickou modulaci 
+teploty. Harmonickou odezvu tekutiny v objemu interpretujeme pomocí adiabatické termalizace (tzv. piston efektu). Piston efekt popisujeme jednak pomocí úplné soustavy hydrodynamických rovnic, která je s použitím akustické filtrace řešena numericky
+ve 2D za použití softwaru COMSOL Multiphysics s využitím závislosti vlastností tekutiny na teplotě a tlaku podle databáze HEPAK. Dále využíváme zjednodušený termodynamický model, pro který uvádíme analytické řešení.
+ Srovnání výsledků obou modelů s experimentálními daty podporuje hypotézu o roli piston efektu v experimentech.}%
+{ This bachelor's thesis focuses on the interpretation of previously conducted experiments related to the heat transfer in cold helium gas in a gravitational field under conditions of temperature inversion and time-dependent boundary temperature, 
+with particular emphasis on harmonic temperature modulation. The harmonic response of the bulk fluid is interpreted through adiabatic thermalization (also known as piston effect). The piston effect is described using a full system of hydrodynamic
+ equations solved numerically in 2D using COMSOL Multiphysics applying acoustic filtration and incorporating dependence of fluid properties on temperature and pressure from the HEPAK database. Furthermore, a simplified thermodynamic model is utilized, for which 
+ an analytical solution is provided. A comparison of the results from both models with experimental data supports the hypothesis about a role of the piston effect in the experiments.}
+
+\clearpage
+
+\TextPodekovani%
+{Na tomto místě bych rád poděkoval své vedoucí práce, RNDr. Věře Musilové, CSc., za odborné vedení, cenné rady, trpělivost při konzultacích a povzbuzení k rozšíření práce o analytický model. Dále děkuji Ing. Pavlu Urbanovi, Ph.D., za ochotu a podnětné připomínky, 
+které významně přispěly ke vzniku této práce. Poděkování patří také všem ostatním členům skupiny Kryogenika a supravodivost z Ústavu přístrojové techniky AV ČR v Brně
+ za inspirativní prostředí a za to, že mi umožnili se u nich odborně rozvíjet již od maturitního ročníku. V neposlední řadě děkuji své rodině za podporu, trpělivost a zázemí, které mi po celou dobu studia poskytovala.}
+%At this point, I would like to thank my thesis supervisor, RNDr. Věra Musilová, CSc., for her guidance, valuable advice, patience during consultations, and for encouraging me to use the analytical model. I would also like to thank Ing. Pavel Urban, Ph.D., for his
+%willingness, and insightful comments, which significantly contributed to the creation of this thesis. My thanks also go to all other members of the Cryogenics and Superconductivity group at the Institute of Scientific Instruments of the
+% Czech Academy of Sciences in Brno for the inspiring environment and for giving me the opportunity to develop professionally with them already during high school. Last but not least, I would like to thank my family for
+% their support, patience, and the background they have provided throughout my studies.}
+
+\clearpage
+
+\TextProhlaseni%
+{\enlargethispage{3\baselineskip}Prohlašuji, že jsem svoji bakalářskou práci vypracoval samostatně pod vedením RNDr. Věry Musilové, CSc. Veškeré zdroje, které jsem při zpracování práce použil nebo z nich čerpal, jsou řádně citovány a uvedeny v seznamu použité literatury.
+Při zpracování této práce jsem využil nástroje umělé inteligence, konkrétně ChatGPT a Gemini pro pomoc s programováním, ChatGPT pro kontrolu gramatiky a zlepšení stylistiky textu i pro vyhledávání odborných článků a NotebookLM pro shrnutí článků. 
+Prohlašuji, že jsem tyto nástroje používal v souladu se zásadami akademické integrity, jejich výstupy jsem ověřil a přebírám za ně plnou odpovědnost.\\[10mm]}
+
+
+\DatumProhlaseni{13. května 2026}
+
+%%%%%%%%%%%%
+%% Konkrétní příklad
+% \NazevUstavu{Ústav matematiky a statistiky}{Department of Mathematics and Statistics}
+% 
+% \RokOdevzdaniPrace{2012}
+% 
+% \AkademickyRok{2011/12}
+% 
+% \Autor{Petr Zemánek}{Mgr. Petr Zemánek, Ph.D.}
+% 
+% \NazevPrace
+% {Rozbor řešení rovnice \scalebox{1.15}{${y''=f(x)\,x^{\scalebox{0.4}2}}$} s~počátečními podmínkami
+% \scalebox{1.15}{$y(-\infty)=0$} a~\scalebox{1.15}{$y'(\infty)=0$}}
+% {Rozbor řešení rovnice \texorpdfstring{$y''=f(x)\,x^2$}{y''=f(x)x\texttwosuperior} s~počátečními podmínkami
+% \texorpdfstring{$y(-\infty)=0$}{y(-∞)} a~\texorpdfstring{$y'(\infty)=0$}{y'(∞)=0}}
+% {Analysis of solution of the equation $y''=f(x)\,x^2$ with the initial conditions $y(-\infty)=0$ and $y'(\infty)=0$}
+% 
+% {Lineární diferenciální rovnice {\it n}-tého řádu s~konstantními koeficienty a~jejich aplikace}{Linear
+% Differential Equations of {\it n}-th Order with Constant Coefficients and Their Applications}
+% 
+% \VedouciPraceSTituly{Mgr. Petr Zemánek, Ph.D.}
+% 
+% \StudijniProgram{Matematika}{Mathematics}
+% 
+% \StudijniObor{Matematika}{Mathematics}
+% 
+% \PocetStran{xiii\,$+$\,14}  %%% tyto hodnoty odpovidaji teto sablone
+%
+% \KlicovaSlova{Klíčové slovo; Klíčové slovo; Klíčové slovo; Klíčové slovo; Klíčové slovo; Klíčové slovo; Klíčové
+% slovo; Klíčové slovo}{Keyword; Keyword; Keyword; Keyword; Keyword; Keyword; Keyword; Keyword; Keyword}
+% 
+% \Abstrakty%
+% {V této bakalářské/diplomové práci se věnujeme ...}%
+% {In this thesis we study ...}
+% 
+% \TextPodekovani%
+% {Na tomto místě bych chtěl(-a) poděkovat ...}
+% 
+% \TextProhlaseni{
+% Prohlašuji, že jsem svoji bakalářskou práci vypracoval samostatně pod vedením vedoucího práce s~využitím 
+% informačních zdrojů, které jsou v práci citovány.}
+% 
+% \DatumProhlaseni{27. ledna 2012}
+%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VLASTNI PRIKLAZY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%% ZDE SI MUZETE DEFINOVAT VLASTNI PRIKAZY PRO SNAZSI SAZENI CELEHO TEXTU %%%%%%%%%%%%%%%%
+
+\newcommand{\Cbb}{\mathbb{C}}
+\newcommand{\Rbb}{\mathbb{R}}
+\newcommand{\Zbb}{\mathbb{Z}}
+\newcommand{\Nbb}{\mathbb{N}}
+\DeclareMathOperator{\tg}{tg}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%% VYTVOR POMOCNY SOUBOR PRO REJSTRIK %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeindex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%% ZAPNUTI OPAKOVANI MATEMATICKYCH SYMBOLU %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \input{opakuj.sty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ZACATEK DOKUMETU %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% POVINNE CASTI PRO Bc. A Mgr. PRACE V CESTINE %%%%%%%%%%%%%%%%%
+
+\VytvorPovinneStrany
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% POVINNE CASTI PRO Bc. a Mgr. PRACE PSANE SLOVENSKY %%%%%%%%%%%%%%%%%
+% 
+% \NazevPraceSLOVENSKY{...}
+% 
+% \NazevUstavuSLOVENSKY{...}
+% 
+% \StudijniProgramSLOVENSKY{...}
+% 
+% \StudijniOborSLOVENSKY{***}
+% 
+% \KlicovaSlovaSLOVENSKY{bbb}
+% 
+% \AbstraktSLOVENSKY{...}
+% 
+% \VytvorPovinneStranySLOVENSKY
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% POVINNE CASTI PRO RIGOROZNI PRACE V CESTINE %%%%%%%%%%%%%%%%%%%%%%%
+
+% \VytvorPovinneStranyRigorozniPrace
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% POVINNE CASTI PRO RIGOROZNI PRACE PSANE SLOVENSKY %%%%%%%%%%%%%%%%%%%%%%%
+
+% \VytvorPovinneStranyRigorozniPraceSVK
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ABSTRAKT + ABSTRACT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\AbstraktyNaJedneStrane
+
+%%%%%%%%%%%%%%%%%%%%%% POKUD SE ABSTRAKTY NEVEJDOU NA JEDNU STRANU, POUZIJTE TOTO NASTAVENI %%%%%%%
+
+% \AbstraktyNaDvouStranach
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ABSTRAKT + ABSTRAKT + ABSTRACT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \AbstraktyNaJedneStraneSLOVENSKY
+
+%%%%%%%%%%%%%%%%%%%%%% POKUD SE ABSTRAKTY NEVEJDOU NA JEDNU STRANU, POUZIJTE TOTO NASTAVENI %%%%%%%
+
+% \AbstraktyNaViceStranachSLOVENSKY
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SEM VLOZIT ZADANI %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% OSKENUJTE JEJ A VE FORMATU PDF VLOZTE DO STEJNE SLOZKY (SOUBOR POJMENUJTE NAPR. zadani.pdf) %%%
+%%%%%% PAK ''ZAPROCENTUJTE'' RADEK S \SemVlozitZadani A ODPROCENTUJTE RADEK S \VlozZadani %%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\SemVlozitZadani
+
+%\VlozZadani{NazevSouboruSeZadanim}
+\VlozZadani{zadanipraceen.pdf}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%% PODEKOVANI + PROHLASENI %%%%%%%%%%%%%%%
+
+\PodekovaniAProhlaseni
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%% PODEKOVANI + PROHLASENI SVK %%%%%%%%%%%%%%%
+
+% \PodekovaniAProhlaseniSLOVENSKY
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%% POUZE PROHLASENI %%%%%%%%%%%%%%%%%%%
+%
+% \ProhlaseniBezPodekovani
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%% OBSAH %%%%%%%%%%%%%%%%%%%%%%%%
+
+\pdfbookmark{Contents}{Contents}
+\VytvorObsah
+\cleardoublepage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% TEXT PRACE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\HlavickaZnaceni
+\vloz{text_prace/01_Znaceni}
+\cleardoublepage
+
+\HlavickaUvod
+\setcounter{page}{1}
+\pagenumbering{arabic}
+\vloz{text_prace/02_Uvod}
+\cleardoublepage
+
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter. #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection. #1}{}}
+\HlavickaKapitoly
+\vloz{text_prace/03_Kapitola_01}
+\cleardoublepage
+
+\vloz{text_prace/04_Kapitola_02}
+\cleardoublepage
+
+\vloz{text_prace/05_Kapitola_03}
+\cleardoublepage
+
+\vloz{text_prace/06_Kapitola_04}
+\cleardoublepage
+
+\vloz{text_prace/07_Kapitola_05}
+\cleardoublepage
+
+\HlavickaZaver
+\vloz{text_prace/08_Zaver}
+\cleardoublepage
+
+%\HlavickaPriloha
+%\vloz{text_prace/06_Priloha}
+%\cleardoublepage
+
+\renewcommand{\bibname}{Bibliography}
+\HlavickaLiteratura
+\vloz{text_prace/10_Literatura}
+\cleardoublepage
+
+\renewcommand{\indexname}{Rejstřík}
+\HlavickaRejstrik
+\VytvorRejstrik  
+%%
+%% pro vytvoreni rejstriku se spravny ceskym razenim pouzijte 
+%% csindex -d -h -k -z il2 nazev_souboru.idx
+%%
+%% nebo 
+%% texindy -I latex -L czech -M lang/czech/utf8 nazev_souboru.idx
+%%
+%% na Ustavu matematiky a statistiky zadejte
+%% /opt/texlive/2010/bin/i386-linux/texindy -I latex -L czech -M lang/czech/utf8 nazev_souboru.idx
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% PRAZDNA STRANA NA ZAVER %%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\thispagestyle{empty}
+\fancyhf{}
+\newpage
+\mbox{}
+
+\end{document}
