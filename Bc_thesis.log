@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.13)  18 DEC 2026 22:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.13)  18 DEC 2026 23:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -697,6 +697,9 @@ LaTeX Warning: Label `eq:fullsystem' multiply defined.
 
 LaTeX Warning: Label `eq:fullsystem' multiply defined.
 
+
+LaTeX Warning: Label `eq:fullsystem' multiply defined.
+
 )
 \openout1 = `Bc_thesis.aux'.
 
@@ -967,25 +970,25 @@ LaTeX Warning: Reference `{eq:model_hydro_e}' on page 3 undefined on input line
 [3
 
 
-]) [4] (text_prace/05_Kapitola_03.tex
+] [4]) [5] (text_prace/05_Kapitola_03.tex
 Chapter 3.
-) [5
+) [6
 
 
 ] (text_prace/06_Kapitola_04.tex
 Chapter 4.
-) [6
+) [7
 
 
 ] (text_prace/07_Kapitola_05.tex
 Chapter 5.
-) [7
+) [8
 
 
-] (text_prace/08_Zaver.tex) [8
+] (text_prace/08_Zaver.tex) [9
 
 
-] (text_prace/10_Literatura.tex [9
+] (text_prace/10_Literatura.tex [10
 
 
 ]
@@ -1006,7 +1009,7 @@ Underfull \hbox (badness 2790) in paragraph at lines 98--99
 ite-[]element-[]method/$[][]\IL2/ptm/m/n/12 . Ac-
  []
 
-[10]
+[11]
 Underfull \hbox (badness 1642) in paragraph at lines 104--105
 [][]$\IL2/cmtt/m/n/12 https : / / www . comsol . com / support / knowledgebase 
 / 1258$[][]\IL2/ptm/m/n/12 . Ac-cessed Au-gust
@@ -1036,9 +1039,9 @@ Underfull \hbox (badness 6859) in paragraph at lines 107--108
  . html$[][]\IL2/ptm/m/n/12 . Ac-cessed
  []
 
-[11])
+[12])
 No file Bc_thesis.ind.
-[12
+[13
 
 
 ] (Bc_thesis.aux)
@@ -1057,10 +1060,10 @@ Package rerunfilecheck Info: File `Bc_thesis.out' has not changed.
 (rerunfilecheck)             Checksum: 8B438867C556994493DE67AFE879C714;1250.
  ) 
 Here is how much of TeX's memory you used:
- 18597 strings out of 474486
- 303905 string characters out of 5743755
- 1943542 words of memory out of 5000000
- 40415 multiletter control sequences out of 15000+600000
+ 18611 strings out of 474486
+ 304105 string characters out of 5743755
+ 1952542 words of memory out of 5000000
+ 40421 multiletter control sequences out of 15000+600000
  641118 words of font info for 122 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  92i,17n,95p,548b,682s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1078,9 +1081,9 @@ a/AppData/Local/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/sulta
 /AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/sulta
 /AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/sulta
 /AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Bc_thesis.pdf (22 pages, 373327 bytes).
+Output written on Bc_thesis.pdf (23 pages, 378042 bytes).
 PDF statistics:
- 463 PDF objects out of 1000 (max. 8388607)
- 99 named destinations out of 1000 (max. 500000)
+ 479 PDF objects out of 1000 (max. 8388607)
+ 107 named destinations out of 1000 (max. 500000)
  181 words of extra memory for PDF output out of 10000 (max. 10000000)
 

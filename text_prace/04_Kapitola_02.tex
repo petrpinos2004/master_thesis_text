@@ -53,6 +53,7 @@ Plugging the expansion Eq.~\ref{eq:linear_expansion} into Eq.~\ref{eq:model_hydr
         &= \nabla \cdot \lambda \nabla T - \rho_0 c_p\left(\mathbf{u}\cdot\nabla\right)T_0 + \alpha_pT_0\left(\mathbf{u}\cdot\nabla\right)p_0
     \end{split} \label{eq:model_hydro_c2}
 \end{align}
+\label{linear}
 \end{subequations}
 Such a result is consistent with [] except for the terms including time derivative of base solution. Unlike in the paper, here time derivatives are nonzero as base solution is function of time as given
 by Eq.~\ref{periodic solution}. Suppose now the variations $T, p, \rho, \mathbf{u}$ can be written using normal mode ansatz as
@@ -65,6 +66,27 @@ by Eq.~\ref{periodic solution}. Suppose now the variations $T, p, \rho, \mathbf{
 \end{align}
 \label{eq:normal_modes}
 \end{subequations}
-where $k_x$ and $k_y$ are wavevectors for x and y directions and $\sigma$ can be thought of as killing factor.
+where $k_x$ and $k_y$ are wavevectors for x and y directions and $\sigma$ can be thought of as killing factor. Due to the symetry considerations, one would expect the solution behaves the same with 
+$x$ and $y$. To simplify the problem we therefore consider only 2D case keeping $x$ and $z$ coordinates. Plugging normal mode ansatz into Eq.~\ref{linear} enables to transform it to set of ODEs
+as differential operators with respect to $x$ and $t$ can be applied
+\begin{subequations} \label{eq:fullsystem}
+\begin{align}
+    \sigma\tilde{\rho} &= -\tilde{u_z}\frac{d\rho_0}{dz} - \rho_0\frac{d \tilde{u_z}}{dz} - ik_x\rho_0\tilde{u_x} \label{eq:model_hydro_a3} \\
+    \rho_0 \sigma\tilde{u_x} &= -ik_x\tilde{p} - \eta k_x^2\tilde{u_x} + \eta\frac{d^2\tilde{u_x}}{dz^2} + \frac{1}{3}ik_x\frac{d\tilde{u_z}}{dz} \label{eq:model_hydro_b3} \\
+    \rho_0 \sigma\tilde{u_z} &= -\frac{d\tilde{p}}{dz} - \rho g - \eta k_x^2\tilde{u_z} + \frac{4}{3}\eta\frac{d^2\tilde{u_z}}{dz^2} + \frac{1}{3}ik_x\frac{d\tilde{u_x}}{dz} \label{eq:model_hydro_c3} \\
+    c_p\rho_0\sigma\tilde{T} - \alpha_pT_0\sigma\tilde{p} &= -c_p\tilde{\rho}\frac{\partial T_0}{\partial t} + \alpha_p\tilde{T}\frac{\partial p_0}{\partial t} - \rho_0c_p\tilde{u_z}\frac{dT_0}{dz} + \alpha_pT_0\tilde{u_y}\frac{dp_0}{dz} + \kappa\frac{d^2\tilde{T}}{dy^2} - \kappa k_x^2\tilde{T} \label{eq:model_hydro_d3}.
+\end{align}
+\label{eigen}
+\end{subequations}
+There are terms including space derivative of base pressure $p_0$ in Eq.~\ref{eigen}. Since analytic model filtered acoustics, it assumed space-homogeneous pressure which would imply neglecting its derivatives.
+However, since $p_0$ is expected as stationary/base solution of Eq.~\ref{eq:model_hydro}, it should satisfy the Navier-Stokes equation reduced under these conditions to simple relation for its gradient
+\begin{equation}
+    \nabla p_0 = \rho_0 \mathbf{g},
+\end{equation}
+which implies the derivative can be written as
+\begin{equation}
+    \frac{dp_0}{dz} = -\rho g.
+\end{equation}
 
+To close the system Eq.~\ref{eigen} we need to consider equation of state.
 
