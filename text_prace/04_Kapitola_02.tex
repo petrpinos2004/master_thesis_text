@@ -1,3 +1,70 @@
-\chapter{Experiment}
+\chapter{Linear stability analysis}
+
+\section{Analytical solution for the periodically modulated piston effect}
+
+The temperature profile for the periodically modulated piston effect problem is given approximately as
+\begin{align}
+    T_0(x,y,z,t) &= 
+        A_T  \frac{\sqrt{(2+\mu)^2 + \mu^2}}{(1+\mu)^2 + 1} \,
+        \exp\left(-\sqrt{\frac{\omega}{2\kappa}}z\right)
+        \exp\left(i\left(\theta_A - \sqrt{\frac{\omega}{2\kappa}}z + \omega t\right)\right) \notag \\
+    &\quad + \frac{A_T \mu}{\sqrt{(1+\mu)^2 + 1}} \, \exp\left(i\left(\theta_B + \omega t\right)\right) 
+    \label{periodic solution}
+\end{align}
+
+Since temperature gradient close to the boundary at $z=0$ is varying in time from negative to positive values we would like to test its stability using linear stability analysis. We start with 
+the hydrodynamic set of equations
+\begin{subequations} \label{eq:fullsystem}
+\begin{align}
+    \frac{\partial \rho_0}{\partial t} + \nabla \cdot \rho_0 \mathbf{u}_0 &= 0 \label{eq:model_hydro_a} \\
+    \rho_0 \frac{D \mathbf{u}_0}{D t} &= -\nabla p_0 + \nabla \cdot \hat{\tau} + \rho\mathbf{g} \label{eq:model_hydro_b} \\
+    \rho c_p\frac{D T_0}{D t} &=  \nabla \cdot \lambda \nabla T_0 + \alpha_p T \frac{D p_0}{D t} + W + \hat{\tau} : \nabla \mathbf{u}_0 \label{eq:model_hydro_c} \\
+    \hat{\tau} &= \eta\left(\nabla \mathbf{u}_0 + \left(\nabla \mathbf{u}_0 \right)^T\right) - \frac{2}{3} \eta (\nabla \cdot \mathbf{u}_0) \hat{I} \label{eq:model_hydro_d} \\
+    \rho_0 &= f(T_0,p_0) \label{eq:model_hydro_e},
+\end{align}
+\label{eq:model_hydro}
+\end{subequations}
+and suppose Eq.~\ref{periodic solution} is a solution for temperature. We can also get relation for pressure using analytical model
+\begin{equation}
+    p_0(x,y,z,t) = ,
+\end{equation}
+and compute density $\rho_0(x,y,z,t)$ according to equation of state (Eq.~\ref{{eq:model_hydro_e}}). The corresponding velocity field is $\mathbf{u}_0(x,y,z,t)=0$ since analytic model was derived
+under this condition.
+
+Let's suppose some solution $T', p', \rho', \mathbf{u}'$ of the system Eq.~\ref{eq:model_hydro}, which can be expanded in a form 
+\begin{subequations} \label{eq:fullsystem}
+\begin{align}
+    T' = T_0 + \epsilon T + O(\epsilon^2)\\
+    p' = p_0 + \epsilon p + O(\epsilon^2)\\
+    \rho' = \rho_0 + \epsilon\rho + O(\epsilon^2)\\
+    \mathbf{u}'=\mathbf{u}_0 + \epsilon\mathbf{u}+ O(\epsilon^2),
+\end{align}
+\label{eq:linear_expansion}
+\end{subequations}
+where $T_0, p_0, \rho_0, \mathbf{u}_0$ is a base solution, $\epsilon$ is a small parameter and 
+$T, p, \rho, \mathbf{u}$ are variations of corresponding quantities. We consider solution of the analytical model to be the base solution.
+Plugging the expansion Eq.~\ref{eq:linear_expansion} into Eq.~\ref{eq:model_hydro} and keeping only terms of order $O(\epsilon)$ yields
+\begin{subequations} \label{eq:fullsystem}
+\begin{align}
+    \frac{\partial \rho}{\partial t} + \nabla \cdot \rho_0 \mathbf{u} &= 0 \label{eq:model_hydro_a2} \\
+    \rho_0 \frac{\partial \mathbf{u}}{\partial t} &= -\nabla p + \eta\left(\nabla^2 \mathbf{u} + \frac{1}{3}\nabla\left(\nabla \cdot \mathbf{u} \right)\right) + \rho\mathbf{g} \label{eq:model_hydro_b2} \\
+    \begin{split}
+        \rho c_p\left(\rho\frac{\partial T_0}{\partial t} + \rho_0\frac{\partial T}{\partial t}\right) &- \alpha_p T \left(\rho\frac{\partial p_0}{\partial t} + \rho_0\frac{\partial p}{\partial t}\right) \\
+        &= \nabla \cdot \lambda \nabla T - \rho_0 c_p\left(\mathbf{u}\cdot\nabla\right)T_0 + \alpha_pT_0\left(\mathbf{u}\cdot\nabla\right)p_0
+    \end{split} \label{eq:model_hydro_c2}
+\end{align}
+\end{subequations}
+Such a result is consistent with [] except for the terms including time derivative of base solution. Unlike in the paper, here time derivatives are nonzero as base solution is function of time as given
+by Eq.~\ref{periodic solution}. Suppose now the variations $T, p, \rho, \mathbf{u}$ can be written using normal mode ansatz as
+\begin{subequations} \label{eq:fullsystem}
+\begin{align}
+    T(x,y,z,t) = \tilde{T}(z)\exp{\left(i\left(k_xx+k_yy\right)+ \sigma t\right)} \\
+    p(x,y,z,t) = \tilde{p}(z)\exp{\left(i\left(k_xx+k_yy\right)+ \sigma t\right)} \\
+    \rho(x,y,z,t) = \tilde{\rho}(z)\exp{\left(i\left(k_xx+k_yy\right)+ \sigma t\right)} \\
+    \mathbf{u}(x,y,z,t) = \tilde{\mathbf{u}}(z)\exp{\left(i\left(k_xx+k_yy\right)+ \sigma t\right)},
+\end{align}
+\label{eq:normal_modes}
+\end{subequations}
+where $k_x$ and $k_y$ are wavevectors for x and y directions and $\sigma$ can be thought of as killing factor.
 
 

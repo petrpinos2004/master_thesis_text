@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.13)  17 NOV 2026 15:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.13)  18 DEC 2026 22:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -687,7 +687,17 @@ LaTeX Font Info:    (C) Z. Wagner,1998/01/31 on input line 3.
 LaTeX Font Info:    Created by CsPsFont utility v.1.0e (C) Z. Wagner, 1998/01/3
 1 on input line 4.
 )
-No file Bc_thesis.aux.
+(Bc_thesis.aux
+
+LaTeX Warning: Label `eq:fullsystem' multiply defined.
+
+
+LaTeX Warning: Label `eq:fullsystem' multiply defined.
+
+
+LaTeX Warning: Label `eq:fullsystem' multiply defined.
+
+)
 \openout1 = `Bc_thesis.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 232.
@@ -764,6 +774,8 @@ Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
 Package hyperref Info: Link coloring ON on input line 232.
+
+(Bc_thesis.out) (Bc_thesis.out)
 \@outlinefile=\write4
 \openout4 = `Bc_thesis.out'.
 
@@ -821,7 +833,7 @@ File: il2qhv.fd 2009/09/25 v1.2 font definition file for IL2/qhv
 {C:/Users/sulta/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/sult
 a/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/tex-gyre/q-cs.enc}{C:/Users/sul
 ta/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/tex-gyre/q-cs-sc.enc}]
-<loga/MUNI_(black).pdf, id=11, 229.12602pt x 77.75047pt>
+<loga/MUNI_(black).pdf, id=90, 229.12602pt x 77.75047pt>
 File: loga/MUNI_(black).pdf Graphic file (type pdf)
 <use loga/MUNI_(black).pdf>
 Package pdftex.def Info: loga/MUNI_(black).pdf  used on input line 237.
@@ -887,12 +899,12 @@ l
 ] [4
 
 ]
-<zadanipraceen.pdf, id=55, 597.51233pt x 845.0471pt>
+<zadanipraceen.pdf, id=129, 597.51233pt x 845.0471pt>
 File: zadanipraceen.pdf Graphic file (type pdf)
 <use zadanipraceen.pdf>
 Package pdftex.def Info: zadanipraceen.pdf  used on input line 294.
 (pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
-<zadanipraceen.pdf, id=57, page=1, 597.51233pt x 845.0471pt>
+<zadanipraceen.pdf, id=131, page=1, 597.51233pt x 845.0471pt>
 File: zadanipraceen.pdf Graphic file (type pdf)
 <use zadanipraceen.pdf, page 1>
 Package pdftex.def Info: zadanipraceen.pdf , page1 used on input line 294.
@@ -923,12 +935,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 299--299
 
 [6
 
-]
-No file Bc_thesis.toc.
+] (Bc_thesis.toc)
 \tf@toc=\write5
 \openout5 = `Bc_thesis.toc'.
 
-[7
+ [7
 
 ] (text_prace/01_Znaceni.tex
 Overfull \hbox (10.99142pt too wide) in alignment at lines 6--67
@@ -949,28 +960,32 @@ Chapter 1.
 
 ] (text_prace/04_Kapitola_02.tex
 Chapter 2.
-) [3
+
+LaTeX Warning: Reference `{eq:model_hydro_e}' on page 3 undefined on input line
+ 31.
+
+[3
 
 
-] (text_prace/05_Kapitola_03.tex
+]) [4] (text_prace/05_Kapitola_03.tex
 Chapter 3.
-) [4
+) [5
 
 
 ] (text_prace/06_Kapitola_04.tex
 Chapter 4.
-) [5
+) [6
 
 
 ] (text_prace/07_Kapitola_05.tex
 Chapter 5.
-) [6
+) [7
 
 
-] (text_prace/08_Zaver.tex) [7
+] (text_prace/08_Zaver.tex) [8
 
 
-] (text_prace/10_Literatura.tex [8
+] (text_prace/10_Literatura.tex [9
 
 
 ]
@@ -991,7 +1006,7 @@ Underfull \hbox (badness 2790) in paragraph at lines 98--99
 ite-[]element-[]method/$[][]\IL2/ptm/m/n/12 . Ac-
  []
 
-[9]
+[10]
 Underfull \hbox (badness 1642) in paragraph at lines 104--105
 [][]$\IL2/cmtt/m/n/12 https : / / www . comsol . com / support / knowledgebase 
 / 1258$[][]\IL2/ptm/m/n/12 . Ac-cessed Au-gust
@@ -1021,39 +1036,34 @@ Underfull \hbox (badness 6859) in paragraph at lines 107--108
  . html$[][]\IL2/ptm/m/n/12 . Ac-cessed
  []
 
-[10])
+[11])
 No file Bc_thesis.ind.
-[11
+[12
 
 
-] (Bc_thesis.aux
-
-Package natbib Warning: Citation(s) may have changed.
-(natbib)                Rerun to get citations correct.
-
-)
+] (Bc_thesis.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
 
 
-Package rerunfilecheck Warning: File `Bc_thesis.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
+LaTeX Warning: There were undefined references.
 
-Package rerunfilecheck Info: Checksums for `Bc_thesis.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  BF1D28DF8FB5FAC6C9E07D81886B0412;1097.
+
+LaTeX Warning: There were multiply-defined labels.
+
+Package rerunfilecheck Info: File `Bc_thesis.out' has not changed.
+(rerunfilecheck)             Checksum: 8B438867C556994493DE67AFE879C714;1250.
  ) 
 Here is how much of TeX's memory you used:
- 18512 strings out of 474486
- 302229 string characters out of 5743755
- 1941542 words of memory out of 5000000
- 40365 multiletter control sequences out of 15000+600000
- 639338 words of font info for 117 fonts, out of 8000000 for 9000
+ 18597 strings out of 474486
+ 303905 string characters out of 5743755
+ 1943542 words of memory out of 5000000
+ 40415 multiletter control sequences out of 15000+600000
+ 641118 words of font info for 122 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,17n,95p,548b,649s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,17n,95p,548b,682s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\sulta\AppData\Local\MiKTeX\fonts/pk/ljfour/public/csfonts/dpi600\c
 stt12.pk><C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
 nts/cm/cmex10.pfb><C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts/type1/pub
@@ -1068,9 +1078,9 @@ a/AppData/Local/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/sulta
 /AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/sulta
 /AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/sulta
 /AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Bc_thesis.pdf (21 pages, 350251 bytes).
+Output written on Bc_thesis.pdf (22 pages, 373327 bytes).
 PDF statistics:
- 346 PDF objects out of 1000 (max. 8388607)
- 75 named destinations out of 1000 (max. 500000)
- 21 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 463 PDF objects out of 1000 (max. 8388607)
+ 99 named destinations out of 1000 (max. 500000)
+ 181 words of extra memory for PDF output out of 10000 (max. 10000000)
 
