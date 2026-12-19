@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.13)  18 DEC 2026 23:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.4.13)  19 DEC 2026 18:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -970,76 +970,39 @@ LaTeX Warning: Reference `{eq:model_hydro_e}' on page 3 undefined on input line
 [3
 
 
-] [4]) [5] (text_prace/05_Kapitola_03.tex
+] [4] [5]
+Overfull \hbox (128.53061pt too wide) detected at line 181
+[][][]\OT1/ptm/b/n/12 A \OT1/ztmcm/m/n/12 = []|
+ []
+
+[6]) [7
+pdfTeX warning (ext4): destination with the same identifier (name{equation.2.1.
+20}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.338 \cleardoublepage
+                      ] (text_prace/05_Kapitola_03.tex
 Chapter 3.
-) [6
+) [8
 
 
 ] (text_prace/06_Kapitola_04.tex
 Chapter 4.
-) [7
+) [9
 
 
 ] (text_prace/07_Kapitola_05.tex
 Chapter 5.
-) [8
+) [10
 
 
-] (text_prace/08_Zaver.tex) [9
+] (text_prace/08_Zaver.tex) [11
 
 
-] (text_prace/10_Literatura.tex [10
+] (text_prace/10_Literatura.tex [12
 
 
-]
-LaTeX Font Info:    Trying to load font information for IL2+cmtt on input line 
-66.
-
-(C:\Users\sulta\AppData\Local\Programs\MiKTeX\tex/cslatex/base\il2cmtt.fd
-File: il2cmtt.fd 1997/08/20 CSLaTeX font definitions
-)
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 9
-5.
-
-(C:\Users\sulta\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
-File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-)
-Underfull \hbox (badness 2790) in paragraph at lines 98--99
-[][]$\IL2/cmtt/m/n/12 https : / / www . simscale . com / blog / what-[]is-[]fin
-ite-[]element-[]method/$[][]\IL2/ptm/m/n/12 . Ac-
- []
-
-[11]
-Underfull \hbox (badness 1642) in paragraph at lines 104--105
-[][]$\IL2/cmtt/m/n/12 https : / / www . comsol . com / support / knowledgebase 
-/ 1258$[][]\IL2/ptm/m/n/12 . Ac-cessed Au-gust
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-[]\IL2/ptm/m/n/12 Intel Cor-po-ra-tion. \IL2/ptm/m/it/12 Intel$[]$ oneAPI Math 
-Ker-nel Li-brary PAR-DISO
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-\IL2/ptm/m/it/12 Par-al-lel Di-rect Sparse Solver In-ter-face\IL2/ptm/m/n/12 . 
-[][]$\IL2/cmtt/m/n/12 https : / / www . intel . com /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-\IL2/cmtt/m/n/12 content / www / us / en / docs / onemkl / developer-[]referenc
-e-[]c / 2023-[]0 /
- []
-
-
-Underfull \hbox (badness 6859) in paragraph at lines 107--108
-\IL2/cmtt/m/n/12 onemkl-[]pardiso-[]parallel-[]direct-[]sparse-[]solver-[]iface
- . html$[][]\IL2/ptm/m/n/12 . Ac-cessed
- []
-
-[12])
+])
 No file Bc_thesis.ind.
 [13
 
@@ -1057,33 +1020,31 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `Bc_thesis.out' has not changed.
-(rerunfilecheck)             Checksum: 8B438867C556994493DE67AFE879C714;1250.
+(rerunfilecheck)             Checksum: 7A01330305027EE8A9B3C430A2D99E06;1250.
  ) 
 Here is how much of TeX's memory you used:
- 18611 strings out of 474486
- 304105 string characters out of 5743755
+ 18465 strings out of 474486
+ 301424 string characters out of 5743755
  1952542 words of memory out of 5000000
- 40421 multiletter control sequences out of 15000+600000
- 641118 words of font info for 122 fonts, out of 8000000 for 9000
+ 40295 multiletter control sequences out of 15000+600000
+ 644007 words of font info for 126 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,17n,95p,548b,682s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\sulta\AppData\Local\MiKTeX\fonts/pk/ljfour/public/csfonts/dpi600\c
-stt12.pk><C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
-nts/cm/cmex10.pfb><C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/amsfonts/cm/cmmi10.pfb><C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/amsfonts/cm/cmr10.pfb><C:/Users/sulta/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/sulta/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/sulta/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvb.pfb><C:/Users/sulta/A
-ppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvr.pfb><C:/Users/sul
-ta/AppData/Local/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/sult
-a/AppData/Local/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/sulta
-/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/sulta
-/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/sulta
-/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Bc_thesis.pdf (23 pages, 378042 bytes).
+ 92i,17n,95p,548b,648s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmex10.pfb><C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmmi10.pfb><C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmr10.pfb><C:/Users/sulta/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/sulta/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/tex-gyre/qhvb.pfb><C:/Users/sulta/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/tex-gyre/qhvr.pfb><C:/Users/sulta/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/sulta/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/sulta/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/sulta/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/sulta/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Bc_thesis.pdf (23 pages, 354213 bytes).
 PDF statistics:
- 479 PDF objects out of 1000 (max. 8388607)
- 107 named destinations out of 1000 (max. 500000)
+ 410 PDF objects out of 1000 (max. 8388607)
+ 89 named destinations out of 1000 (max. 500000)
  181 words of extra memory for PDF output out of 10000 (max. 10000000)
 

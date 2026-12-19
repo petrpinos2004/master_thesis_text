@@ -67,26 +67,128 @@ by Eq.~\ref{periodic solution}. Suppose now the variations $T, p, \rho, \mathbf{
 \label{eq:normal_modes}
 \end{subequations}
 where $k_x$ and $k_y$ are wavevectors for x and y directions and $\sigma$ can be thought of as killing factor. Due to the symetry considerations, one would expect the solution behaves the same with 
-$x$ and $y$. To simplify the problem we therefore consider only 2D case keeping $x$ and $z$ coordinates. Plugging normal mode ansatz into Eq.~\ref{linear} enables to transform it to set of ODEs
+$x$ and $y$. To simplify the problem we therefore consider only 2D case keeping $x$ and $z$ coordinates only. Plugging normal mode ansatz into Eq.~\ref{linear} enables to transform it to set of ODEs
 as differential operators with respect to $x$ and $t$ can be applied
 \begin{subequations} \label{eq:fullsystem}
 \begin{align}
     \sigma\tilde{\rho} &= -\tilde{u_z}\frac{d\rho_0}{dz} - \rho_0\frac{d \tilde{u_z}}{dz} - ik_x\rho_0\tilde{u_x} \label{eq:model_hydro_a3} \\
     \rho_0 \sigma\tilde{u_x} &= -ik_x\tilde{p} - \eta k_x^2\tilde{u_x} + \eta\frac{d^2\tilde{u_x}}{dz^2} + \frac{1}{3}ik_x\frac{d\tilde{u_z}}{dz} \label{eq:model_hydro_b3} \\
     \rho_0 \sigma\tilde{u_z} &= -\frac{d\tilde{p}}{dz} - \rho g - \eta k_x^2\tilde{u_z} + \frac{4}{3}\eta\frac{d^2\tilde{u_z}}{dz^2} + \frac{1}{3}ik_x\frac{d\tilde{u_x}}{dz} \label{eq:model_hydro_c3} \\
-    c_p\rho_0\sigma\tilde{T} - \alpha_pT_0\sigma\tilde{p} &= -c_p\tilde{\rho}\frac{\partial T_0}{\partial t} + \alpha_p\tilde{T}\frac{\partial p_0}{\partial t} - \rho_0c_p\tilde{u_z}\frac{dT_0}{dz} + \alpha_pT_0\tilde{u_y}\frac{dp_0}{dz} + \kappa\frac{d^2\tilde{T}}{dy^2} - \kappa k_x^2\tilde{T} \label{eq:model_hydro_d3}.
+    c_p\rho_0\sigma\tilde{T} - \alpha_pT_0\sigma\tilde{p} &= -c_p\tilde{\rho}\frac{\partial T_0}{\partial t} + \alpha_p\tilde{T}\frac{\partial p_0}{\partial t} - \rho_0c_p\tilde{u_z}\frac{dT_0}{dz} + \alpha_pT_0\tilde{u_y}\frac{dp_0}{dz} + \kappa\frac{d^2\tilde{T}}{dz^2} - \kappa k_x^2\tilde{T} \label{eq:model_hydro_d3}.
 \end{align}
 \label{eigen}
 \end{subequations}
 There are terms including space derivative of base pressure $p_0$ in Eq.~\ref{eigen}. Since analytic model filtered acoustics, it assumed space-homogeneous pressure which would imply neglecting its derivatives.
-However, since $p_0$ is expected as stationary/base solution of Eq.~\ref{eq:model_hydro}, it should satisfy the Navier-Stokes equation reduced under these conditions to simple relation for its gradient
+However, since $p_0$ is expected to be stationary/base solution of Eq.~\ref{eq:model_hydro}, it should satisfy the Navier-Stokes equation reduced under these conditions to simple relation for its gradient
 \begin{equation}
     \nabla p_0 = \rho_0 \mathbf{g},
 \end{equation}
 which implies the derivative can be written as
 \begin{equation}
-    \frac{dp_0}{dz} = -\rho g.
+    \frac{dp_0}{dz} = -\rho_0 g.
+\end{equation}
+To close the system Eq.~\ref{eigen} we need to consider equation of state. The system is linearized, and therefore we look for the linearization of EOS which we have in form of HEPAK calls.
+We expand density variation $\tilde{\rho}$ in terms of $\tilde{p}, \tilde{T}$ as
+\begin{equation}
+    \tilde{\rho} = \frac{\partial\tilde{\rho}}{\partial T}\bigg|_{(T_0, p_0)}\tilde{T} + \frac{\partial\tilde{\rho}}{\partial p }\bigg|_{(T_0, p_0)}\tilde{p},
+\end{equation}
+where the partial derivatives are evaluated for the base solution. Using expansivity $\alpha_p$ and compressibility $\alpha_T$ this can be rewritten as
+\begin{equation}
+    \tilde{\rho} = \rho_0\alpha_T(T_0,p_0)\tilde{T} - \rho_0\alpha_p(T_0, p_0)\tilde{p}.
+    \label{EOS}
 \end{equation}
 
-To close the system Eq.~\ref{eigen} we need to consider equation of state.
+Putting together Eq.~\ref{eigen} and Eq.~\ref{EOS} we have arrived to a generalized eigen-value problem 
+\begin{equation}
+    \hat{A}\sigma\mathbf{q}=\hat{B}\mathbf{q},
+    \label{generilized_eigen_value}
+\end{equation}
+where the system matrix consist of differential operators. 
+To obtain matrix full of numbers we need to discretize the problem in $z$ on a certain grid $z_k$.
+We also approximate the solution using an expansion in Lagrange polynomials $F_n(z)$
+\begin{equation}
+    F_n(z) = \prod_{\substack{j=0 \\ j\neq n}}^{N}
+    \frac{z-z_j}{z_n-z_j},
+\end{equation}
+since it has a useful property $F_n(z_k)=\delta_{nk}$. Supposing now the expansion of the solution $U$
+\begin{equation}
+    U(z) = \sum_{n=0}^N a_n F_n(z),
+    \label{expansion}
+\end{equation}
+means that the expansion coefficients are exactly values of the function at corresponding grid points $a_n=U(z_n)$. We can therefore simply take derivative of Eq.~\ref{expansion}
+\begin{equation}
+    \frac{d U}{dz}(z_k) = \sum_{n=0}^N a_n \frac{d F_n}{dz}(z_k),
+\end{equation}
+and see that values of $\frac{d U}{dz}(z_k)$ can be obtained by applying matrix $\frac{d F_n}{dz}(z_k)$ onto vector of coefficients (vector of function values). Lets compute the derivative of 
+Lagrange polynomial
+\begin{equation}
+    \frac{dF_n(z)}{dz} = \left[\prod_{\substack{j=0 \\ j\neq n}}^{N}\frac{1}{z_n-z_j}\right]\left[\sum_{\substack{j=0 \\ j\neq n}}^{N}\prod_{\substack{i=0 \\ i\neq n,j}}^{N}z-z_i\right].
+\end{equation}
+We can symetrize the denominator to obtain
+\begin{equation}
+    \frac{dF_n(z)}{dz} = \sum_{\substack{j=0 \\ j\neq n}}^{N}\frac{1}{z_n-z_j}\prod_{\substack{i=0 \\ i\neq n,j}}^{N}\frac{z-z_i}{z_n-z_i}.
+\end{equation}
+Evaluating this expresion for grid points $z_k$ gives an exact form of matrix elements of operator of first derivative
+\begin{equation}
+    D_{1,nk} =
+    \begin{cases}
+        \displaystyle
+        \frac{1}{z_k-z_n}
+        \prod_{\substack{j=0 \\ j\neq k,n}}^{N}
+        \frac{z_n-z_j}{z_k-z_j},
+        & n\neq k, \\[12pt]
+        \displaystyle
+        \sum_{\substack{j=0 \\ j\neq n}}^{N}
+        \frac{1}{z_n-z_j},
+        & n=k.
+    \end{cases}
+    \label{coefs}
+\end{equation}
+The second derivative is constructed simply as $\hat{D_1}^2$.
+
+We choose Chebyshev grid defined as
+$z_k' = \cos{\left(\frac{\pi k}{N}\right)}$,
+on $z_k' \in [-1,1]$ where $N$ is the number of points. The Chebyshev grid is naturally denser close to the boundaries which is beneficial in our problem setup.
+To match the domain we transform the grid onto interval $z_k\in[0,L]$ as
+\begin{equation}
+    z_k = \frac{1}{2}L\left[\cos{\left(\frac{\pi k}{N}\right)} + 1\right].
+\end{equation}
+Eq.~\ref{coefs} can be particularly simplified for the Chebyshev grid points $z_k$ to form~\cite{trefethen2000} 
+\begin{equation}
+    (D_N)_{ij} = \frac{c_i}{c_j} \frac{(-1)^{i+j}}{(x_i - x_j)}, \qquad i \neq j, \quad i, j = 0, \dots, N,
+    \tag{6.5}
+\end{equation}
+where
+\begin{equation*}
+    c_i =
+    \begin{cases}
+        2, & i = 0 \text{ or } N, \\
+        1, & \text{otherwise.}
+    \end{cases}
+\end{equation*}
+
+
+
+The matricies $\hat{A}$ and $\hat{B}$ from generalized eigen-value problem Eq.~\ref{generilized_eigen_value} can in this scenario be represented as
+\begin{equation}
+\mathbf{A} = \begin{pmatrix}
+\eta \left( \mathbf{D}_2 - k_x^2 \mathbf{I} \right) & \frac{i k_x \eta}{3} \mathbf{D}_1 & -i k_x \mathbf{I} & \mathbf{0} & \mathbf{0} \\[1.2em]
+\frac{i k_x \eta}{3} \mathbf{D}_1 & \eta \left( \frac{4}{3} \mathbf{D}_2 - k_x^2 \mathbf{I} \right) & -\mathbf{D}_1 & \mathbf{0} & g \mathbf{I} \\[1.2em]
+-i k_x \operatorname{diag}(\rho) & -\operatorname{diag}(\rho)\mathbf{D}_1 - \operatorname{diag}\left(\frac{\partial \rho}{\partial z}\right) & \mathbf{0} & \mathbf{0} & \mathbf{0} \\[1.2em]
+\mathbf{0} & -c_p \operatorname{diag}\left(\rho \frac{\partial T}{\partial z}\right) + \alpha_p \operatorname{diag}\left(T \frac{\partial p}{\partial z}\right) & \mathbf{0} & \lambda \left( \mathbf{D}_2 - k_x^2 \mathbf{I} \right) + \alpha_p \frac{\partial p}{\partial t} \mathbf{I} & -c_p \operatorname{diag}\left(\frac{\partial T}{\partial t}\right) \\[1.2em]
+\mathbf{0} & \mathbf{0} & -\operatorname{diag}\left(\rho \alpha_p^{\text{He}}\right) & \operatorname{diag}\left(\rho \alpha_T^{\text{He}}\right) & \mathbf{I}
+\end{pmatrix}
+\end{equation}
+\begin{equation}
+\mathbf{B} = \begin{pmatrix}
+\operatorname{diag}(\rho) & \mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{0} \\[0.8em]
+\mathbf{0} & \operatorname{diag}(\rho) & \mathbf{0} & \mathbf{0} & \mathbf{0} \\[0.8em]
+\mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{I} \\[0.8em]
+\mathbf{0} & \mathbf{0} & -\alpha_p \operatorname{diag}(T) & c_p \operatorname{diag}(\rho) & \mathbf{0} \\[0.8em]
+\mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{0}
+\end{pmatrix}
+\end{equation}
+Linear stability is in this scenarion checked for the  time $t$ for which base solution temperature, pressure and density profiles are evaluated before the computation. Stability is estimated 
+based on the generalized eigen values $\sigma$ assuming stability if all the values do not have positive real parts and unstable if they do.
+
 
